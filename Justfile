@@ -113,9 +113,9 @@ cover-check:
     #!/usr/bin/env bash
     set -euo pipefail
     declare -A targets=(
-        [model]=95  [validate]=95  [ignition]=92  [github]=90
-        [bakery]=93 [probe]=94     [runner]=95    [install]=94
-        [headless]=93 [wizard]=95  [iso]=95       [tui]=89
+        [model]=95  [validate]=97  [ignition]=95  [github]=92
+        [bakery]=95 [probe]=96     [runner]=98    [install]=96
+        [headless]=96 [wizard]=97  [iso]=98       [tui]=92
         [demo]=100
     )
     fail=0
