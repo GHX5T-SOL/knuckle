@@ -97,10 +97,13 @@ Minimal example (`install.json`):
 ```json
 {
   "hostname": "flatcar-01",
-  "disk": "/dev/disk/by-id/ata-SomeSeagate_1TB",
   "channel": "stable",
-  "ssh_keys": ["ssh-ed25519 AAAA..."],
-  "network": {"dhcp": true}
+  "disk": "/dev/disk/by-id/ata-SomeSeagate_1TB",
+  "network": {"mode": "dhcp"},
+  "users": [
+    {"username": "core", "ssh_keys": ["ssh-ed25519 AAAA..."]}
+  ],
+  "update_strategy": "reboot"
 }
 ```
 
@@ -109,10 +112,13 @@ Swap is **enabled by default** (4 GiB `/var/swapfile`). To customise:
 ```json
 {
   "hostname": "flatcar-01",
-  "disk": "/dev/disk/by-id/ata-SomeSeagate_1TB",
   "channel": "stable",
-  "ssh_keys": ["ssh-ed25519 AAAA..."],
-  "network": {"dhcp": true},
+  "disk": "/dev/disk/by-id/ata-SomeSeagate_1TB",
+  "network": {"mode": "dhcp"},
+  "users": [
+    {"username": "core", "ssh_keys": ["ssh-ed25519 AAAA..."]}
+  ],
+  "update_strategy": "reboot",
   "swap": {"enabled": true, "size_mb": 2048}
 }
 ```
@@ -121,9 +127,19 @@ To disable swap entirely:
 
 ```json
 {
+  "hostname": "flatcar-01",
+  "channel": "stable",
+  "disk": "/dev/disk/by-id/ata-SomeSeagate_1TB",
+  "network": {"mode": "dhcp"},
+  "users": [
+    {"username": "core", "ssh_keys": ["ssh-ed25519 AAAA..."]}
+  ],
+  "update_strategy": "reboot",
   "swap": {"enabled": false}
 }
 ```
+
+For the full field reference see [docs/HEADLESS-CONFIG.md](docs/HEADLESS-CONFIG.md).
 
 Valid `swap.size_mb` range: 1–32768 (MiB). Omitting `swap` or setting `size_mb: 0` uses the 4 GiB default.
 
